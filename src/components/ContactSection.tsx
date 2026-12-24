@@ -9,11 +9,15 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import { useLanguage } from '../context/LanguageContext';
+import { UI_COPY } from '../data/translations';
 import { SelectionHeading } from './EditorialDecor';
 import { Reveal } from './Reveal';
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].contact;
 
   const handleCopyEmail = async () => {
     try {
@@ -35,18 +39,18 @@ export function ContactSection() {
         <div className="flex flex-col items-center gap-2 sm:gap-3">
           <Reveal variant="left" delay={40}>
             <SelectionHeading barColor="#F4C948" bgColor="transparent" size="lg">
-              let&apos;s work
+              {t.line1}
             </SelectionHeading>
           </Reveal>
           <Reveal variant="right" delay={160}>
             <SelectionHeading barColor="#4AA3EC" bgColor="transparent" size="lg">
-              together!
+              {t.line2}
             </SelectionHeading>
           </Reveal>
         </div>
 
         <Reveal variant="up" delay={240} as="p" className="mt-7 text-sm sm:text-base leading-relaxed text-[#52525C] max-w-md mx-auto text-balance">
-          Available for junior web development roles, Laravel &amp; AI projects, and QA collaborations. Feel free to reach out anytime — I&apos;d love to hear from you.
+          {t.subtitle}
         </Reveal>
 
         {/* Primary & Secondary Contact Links (all verified real URLs from PDF) */}
@@ -60,7 +64,7 @@ export function ContactSection() {
             className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[#1A1A1E] text-white text-sm font-semibold hover:bg-[#33333B] hover:-translate-y-0.5 transition-all whitespace-nowrap"
           >
             <Mail className="h-4 w-4" />
-            Send Email
+            {t.sendEmail}
           </a>
 
           <a
@@ -70,7 +74,7 @@ export function ContactSection() {
             className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[#FBF099] text-[#1A1A1E] text-sm font-semibold hover:bg-[#F5E36A] hover:-translate-y-0.5 transition-all whitespace-nowrap"
           >
             <MessageCircle className="h-4 w-4" />
-            WhatsApp
+            {t.whatsapp}
           </a>
 
           <a
@@ -80,7 +84,7 @@ export function ContactSection() {
             className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[#D8EEFD] text-[#1A1A1E] text-sm font-semibold hover:bg-[#BDE0FB] hover:-translate-y-0.5 transition-all whitespace-nowrap"
           >
             <Linkedin className="h-4 w-4" />
-            LinkedIn
+            {t.linkedin}
           </a>
         </Reveal>
 
@@ -94,12 +98,12 @@ export function ContactSection() {
             {copied ? (
               <>
                 <Check className="h-3.5 w-3.5 text-emerald-600" />
-                Email Copied
+                {t.emailCopied}
               </>
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5" />
-                Copy Email
+                {t.copyEmail}
               </>
             )}
           </button>
@@ -111,7 +115,7 @@ export function ContactSection() {
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F6F6F9] border border-black/[0.06] text-xs font-medium text-[#1A1A1E] hover:bg-[#EAEAEF] transition-colors"
           >
             <Github className="h-3.5 w-3.5" />
-            GitHub
+            {t.github}
           </a>
 
           <a
@@ -121,7 +125,7 @@ export function ContactSection() {
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F6F6F9] border border-black/[0.06] text-xs font-medium text-[#1A1A1E] hover:bg-[#EAEAEF] transition-colors"
           >
             <Globe className="h-3.5 w-3.5" />
-            Personal Website
+            {t.personalWebsite}
           </a>
         </Reveal>
 
@@ -147,7 +151,7 @@ export function ContactSection() {
         </Reveal>
 
         <Reveal variant="fade" delay={480} as="p" className="mt-4 text-xs text-[#71717A]">
-          © {PROFILE.year} {PROFILE.name}. Studio: {PROFILE.contact.ventureHandle}.
+          © {PROFILE.year} {PROFILE.name}. {t.copyrightStudio} {PROFILE.contact.ventureHandle}.
         </Reveal>
       </div>
     </footer>

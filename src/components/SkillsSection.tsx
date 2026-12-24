@@ -1,8 +1,14 @@
-import { SKILL_GROUPS, SOFT_SKILLS } from '../data/portfolio';
+import { useLanguage } from '../context/LanguageContext';
+import { getLocalizedSkillGroups, getLocalizedSoftSkills, UI_COPY } from '../data/translations';
 import { AsteriskSticker, SelectionHeading, ToolTileIcon } from './EditorialDecor';
 import { Reveal } from './Reveal';
 
 export function SkillsSection() {
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].skills;
+  const skillGroups = getLocalizedSkillGroups(lang);
+  const softSkills = getLocalizedSoftSkills(lang);
+
   return (
     <section
       id="skills"
@@ -12,11 +18,11 @@ export function SkillsSection() {
         <div>
           <Reveal variant="up">
             <SelectionHeading barColor="#F4C948" bgColor="#FBF099">
-              skills &amp; tools
+              {t.heading}
             </SelectionHeading>
           </Reveal>
           <Reveal variant="up" delay={100} as="p" className="mt-3 text-sm sm:text-[15px] text-[#52525C] max-w-xl">
-            Core technologies, Generative AI workflows, and quality control capabilities drawn directly from completed projects and certifications.
+            {t.subtitle}
           </Reveal>
         </div>
         <Reveal variant="scale" delay={160} className="hidden sm:block shrink-0">
@@ -30,7 +36,7 @@ export function SkillsSection() {
 
       {/* Technical Stack Groups */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {SKILL_GROUPS.map((group, groupIdx) => {
+        {skillGroups.map((group, groupIdx) => {
           const spanClass =
             group.id === 'languages'
               ? 'lg:col-span-6'
@@ -54,7 +60,7 @@ export function SkillsSection() {
                   </span>
                 </h3>
                 <span className="text-xs font-mono tabular-nums text-[#71717A]">
-                  {group.items.length} {group.items.length === 1 ? 'tool' : 'tools'}
+                  {group.items.length} {group.items.length === 1 ? t.toolSingular : t.toolPlural}
                 </span>
               </div>
 
@@ -92,12 +98,12 @@ export function SkillsSection() {
       {/* Soft Skills Row */}
       <div className="mt-8">
         <Reveal variant="up" as="h3" className="font-display text-base font-bold text-[#1A1A1E] mb-4">
-          Soft Skills &amp; Working Style
+          {t.softSkillsHeading}
         </Reveal>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {SOFT_SKILLS.map((skill, idx) => (
+          {softSkills.map((skill, idx) => (
             <Reveal
-              key={skill.title}
+              key={skill.tint}
               variant="up"
               delay={idx * 75}
               className="rounded-2xl bg-white p-5 border border-black/[0.04] shadow-[0_2px_10px_rgba(26,26,30,0.03)] hover:-translate-y-0.5 transition-transform duration-200"

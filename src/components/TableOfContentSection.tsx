@@ -1,5 +1,7 @@
 import { ArrowDownRight } from 'lucide-react';
-import { CATEGORIES, type ProjectCategoryId } from '../data/portfolio';
+import { type ProjectCategoryId } from '../data/portfolio';
+import { useLanguage } from '../context/LanguageContext';
+import { getLocalizedCategories, UI_COPY } from '../data/translations';
 import { Reveal, SplitText } from './Reveal';
 
 interface TableOfContentSectionProps {
@@ -7,6 +9,10 @@ interface TableOfContentSectionProps {
 }
 
 export function TableOfContentSection({ onSelectCategory }: TableOfContentSectionProps) {
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].toc;
+  const categories = getLocalizedCategories(lang);
+
   return (
     <section
       id="categories"
@@ -17,18 +23,12 @@ export function TableOfContentSection({ onSelectCategory }: TableOfContentSectio
         <div className="flex w-max animate-marquee text-xs font-mono tracking-[0.06em] text-[#71717A]">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center gap-8 pr-8 whitespace-nowrap">
-              <span>web development</span>
-              <span aria-hidden="true">·</span>
-              <span>ai &amp; vibe coding</span>
-              <span aria-hidden="true">·</span>
-              <span>final projects &amp; training</span>
-              <span aria-hidden="true">·</span>
-              <span>quality control &amp; qa</span>
-              <span aria-hidden="true">·</span>
-              <span>laravel &amp; php</span>
-              <span aria-hidden="true">·</span>
-              <span>typescript &amp; google ai studio</span>
-              <span aria-hidden="true">·</span>
+              {t.marquee.map((item) => (
+                <span key={item} className="inline-flex items-center gap-8">
+                  <span>{item}</span>
+                  <span aria-hidden="true">·</span>
+                </span>
+              ))}
             </div>
           ))}
         </div>
@@ -37,19 +37,20 @@ export function TableOfContentSection({ onSelectCategory }: TableOfContentSectio
       {/* Oversized centered editorial heading echoing reference */}
       <div className="text-center mb-10 sm:mb-16">
         <SplitText
+          key={lang}
           as="h2"
-          text="table of content"
+          text={t.heading}
           step={85}
           className="font-display font-bold tracking-[-0.04em] leading-[0.95] text-[clamp(2.1rem,6.5vw,4.8rem)] text-[#1A1A1E] text-balance"
         />
         <Reveal variant="up" delay={180} as="p" className="mt-3 text-sm sm:text-[15px] text-[#52525C] max-w-lg mx-auto">
-          Four disciplines spanning 12 real projects — click any category to filter the works below.
+          {t.subtitle}
         </Reveal>
       </div>
 
       {/* Playful Category Cards echoing reference's clean 1-line pastel labels */}
       <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 max-w-[1040px] mx-auto">
-        {CATEGORIES.map((cat, idx) => {
+        {categories.map((cat, idx) => {
           const tilt =
             idx % 4 === 0
               ? 'lg:-rotate-[1.5deg]'
@@ -69,14 +70,14 @@ export function TableOfContentSection({ onSelectCategory }: TableOfContentSectio
                 {/* Small editorial index number above card */}
                 <div className="w-full flex items-center justify-between text-xs font-mono text-[#71717A] tabular-nums mb-2 px-1">
                   <span>({cat.number})</span>
-                  <span>{cat.count} projects</span>
+                  <span>{cat.count} {t.projectsWord}</span>
                 </div>
 
                 {/* Thumbnail visual card */}
                 <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#F4F4F7] border border-black/[0.06] shadow-[0_10px_28px_rgba(26,26,30,0.08)]">
                   <img
                     src={cat.thumbnail}
-                    alt={`${cat.title} preview`}
+                    alt={`${cat.title} ${t.previewSuffix}`}
                     referrerPolicy="no-referrer"
                     className={`w-full h-full object-cover ${
                       cat.thumbnailPosition || 'object-top'

@@ -8,6 +8,7 @@ import { TableOfContentSection } from './components/TableOfContentSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ContactSection } from './components/ContactSection';
 import { LightboxModal } from './components/LightboxModal';
+import { LanguageProvider } from './context/LanguageContext';
 import type { LightboxPayload, ProjectCategoryId } from './data/portfolio';
 
 export default function App() {
@@ -23,26 +24,28 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#CFE7FA] px-2 py-2 sm:px-5 sm:py-5 md:px-8 md:py-8 lg:px-10 lg:py-10 overflow-x-clip">
-      {/* Main white editorial sheet framed by soft aesthetic light blue canvas */}
-      <div className="mx-auto w-full max-w-[1180px] rounded-[20px] sm:rounded-[28px] md:rounded-[32px] bg-white shadow-[0_24px_70px_rgba(32,78,122,0.12)] overflow-x-clip border border-white/80">
-        <Header />
-        <main>
-          <HeroSection />
-          <AboutSection />
-          <SkillsSection />
-          <ExperienceSection onOpenLightbox={setLightbox} />
-          <TableOfContentSection onSelectCategory={handleSelectCategoryFromToc} />
-          <ProjectsSection
-            activeCategory={activeCategory}
-            onCategoryChange={setActiveCategory}
-            onOpenLightbox={setLightbox}
-          />
-        </main>
-        <ContactSection />
-      </div>
+    <LanguageProvider>
+      <div className="min-h-screen w-full bg-[#CFE7FA] px-2 py-2 sm:px-5 sm:py-5 md:px-8 md:py-8 lg:px-10 lg:py-10 overflow-x-clip">
+        {/* Main white editorial sheet framed by soft aesthetic light blue canvas */}
+        <div className="mx-auto w-full max-w-[1180px] rounded-[20px] sm:rounded-[28px] md:rounded-[32px] bg-white shadow-[0_24px_70px_rgba(32,78,122,0.12)] overflow-x-clip border border-white/80">
+          <Header />
+          <main>
+            <HeroSection />
+            <AboutSection />
+            <SkillsSection />
+            <ExperienceSection onOpenLightbox={setLightbox} />
+            <TableOfContentSection onSelectCategory={handleSelectCategoryFromToc} />
+            <ProjectsSection
+              activeCategory={activeCategory}
+              onCategoryChange={setActiveCategory}
+              onOpenLightbox={setLightbox}
+            />
+          </main>
+          <ContactSection />
+        </div>
 
-      <LightboxModal payload={lightbox} onClose={() => setLightbox(null)} />
-    </div>
+        <LightboxModal payload={lightbox} onClose={() => setLightbox(null)} />
+      </div>
+    </LanguageProvider>
   );
 }

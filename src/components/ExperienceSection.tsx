@@ -8,12 +8,16 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import {
-  CERTIFICATES,
-  EDUCATION,
-  EXPERIENCES,
   PROFILE,
   type LightboxPayload,
 } from '../data/portfolio';
+import { useLanguage } from '../context/LanguageContext';
+import {
+  getLocalizedCertificates,
+  getLocalizedEducation,
+  getLocalizedExperiences,
+  UI_COPY,
+} from '../data/translations';
 import { AsteriskSticker, MacFolder, SelectionHeading } from './EditorialDecor';
 import { Reveal, Typewriter } from './Reveal';
 
@@ -25,6 +29,11 @@ interface ExperienceSectionProps {
 
 export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
   const [activeFolder, setActiveFolder] = useState<FolderTab>('experience');
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].experience;
+  const experiences = getLocalizedExperiences(lang);
+  const education = getLocalizedEducation(lang);
+  const certificates = getLocalizedCertificates(lang);
 
   const scrollToContact = () => {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
@@ -41,8 +50,8 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
   }> = [
     {
       id: 'experience',
-      label: 'Experience',
-      count: '2 items',
+      label: t.tabs.experience,
+      count: t.folderCounts.experience,
       color: '#68B8F6',
       tabColor: '#489EE8',
       positionClass: 'lg:absolute lg:left-6 lg:top-8',
@@ -50,8 +59,8 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
     },
     {
       id: 'education',
-      label: 'Education',
-      count: 'SMKN 2',
+      label: t.tabs.education,
+      count: t.folderCounts.education,
       color: '#8ECBF8',
       tabColor: '#66B2EC',
       positionClass: 'lg:absolute lg:left-14 lg:bottom-8',
@@ -59,8 +68,8 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
     },
     {
       id: 'certificates',
-      label: 'Certificates',
-      count: '3 awards',
+      label: t.tabs.certificates,
+      count: t.folderCounts.certificates,
       color: '#B79FF5',
       tabColor: '#9A7EEF',
       positionClass: 'lg:absolute lg:right-10 lg:top-10',
@@ -77,11 +86,11 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
       <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
         <Reveal variant="up">
           <SelectionHeading barColor="#68B8F6" bgColor="#D8EEFD">
-            experience &amp; archive
+            {t.heading}
           </SelectionHeading>
         </Reveal>
         <Reveal variant="up" delay={110} as="p" className="mt-3 text-sm sm:text-[15px] text-[#52525C]">
-          Click any desktop folder to browse internship history, vocational education, achievements, and official certifications.
+          {t.subtitle}
         </Reveal>
       </div>
 
@@ -102,20 +111,20 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
           <div className="p-5 bg-gradient-to-b from-white to-[#F2F8FE]">
             <p className="text-[11px] font-mono text-[#4A80B0]">Purwakarta, Indonesia</p>
             <h3 className="mt-1.5 font-display text-2xl font-extrabold tracking-[-0.03em] text-[#1A1A1E] leading-tight">
-              Helma&apos;s<br />Archive
+              {t.archiveTitleLine1}<br />{t.archiveTitleLine2}
             </h3>
             <div className="mt-4 pt-3 border-t border-black/[0.06] space-y-1.5 text-xs text-[#52525C]">
               <p className="flex justify-between">
-                <span>Experience</span>
-                <span className="font-mono text-[#1A1A1E] tabular-nums">2 roles</span>
+                <span>{t.rolesLabel}</span>
+                <span className="font-mono text-[#1A1A1E] tabular-nums">{t.rolesCount}</span>
               </p>
               <p className="flex justify-between">
-                <span>Education</span>
+                <span>{t.educationLabel}</span>
                 <span className="font-mono text-[#1A1A1E] tabular-nums">2023–26</span>
               </p>
               <p className="flex justify-between">
-                <span>Certificates</span>
-                <span className="font-mono text-[#1A1A1E] tabular-nums">3 awards</span>
+                <span>{t.certificatesLabel}</span>
+                <span className="font-mono text-[#1A1A1E] tabular-nums">{t.certificatesCount}</span>
               </p>
             </div>
           </div>
@@ -187,32 +196,32 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
               LinkedIn
               <ArrowUpRight className="h-3.5 w-3.5" />
             </span>
-            <span className="text-[11px] font-mono text-[#71717A]">Profile</span>
+            <span className="text-[11px] font-mono text-[#71717A]">{t.folderCounts.linkedin}</span>
           </a>
         </div>
 
         {/* Cheeky macOS context menu floating ornament on xl desktop (avoids overlap at 1024px) */}
-        <div className="hidden xl:flex flex-col w-[112px] rounded-xl bg-white/95 backdrop-blur-md shadow-[0_12px_28px_rgba(26,26,30,0.12)] border border-black/[0.06] py-1.5 text-[11px] font-medium text-[#1A1A1E] absolute right-[20%] bottom-6 z-20">
+        <div className="hidden xl:flex flex-col w-[118px] rounded-xl bg-white/95 backdrop-blur-md shadow-[0_12px_28px_rgba(26,26,30,0.12)] border border-black/[0.06] py-1.5 text-[11px] font-medium text-[#1A1A1E] absolute right-[20%] bottom-6 z-20">
           <button
             type="button"
             onClick={() => setActiveFolder('experience')}
             className="px-3 py-1 text-left hover:bg-[#68B8F6] hover:text-white transition-colors"
           >
-            Open Work
+            {t.contextMenu.openWork}
           </button>
           <button
             type="button"
             onClick={() => setActiveFolder('education')}
             className="px-3 py-1 text-left hover:bg-[#68B8F6] hover:text-white transition-colors"
           >
-            Education
+            {t.contextMenu.education}
           </button>
           <button
             type="button"
             onClick={() => setActiveFolder('certificates')}
             className="px-3 py-1 text-left hover:bg-[#68B8F6] hover:text-white transition-colors"
           >
-            Awards
+            {t.contextMenu.awards}
           </button>
           <span className="my-1 h-px bg-black/[0.06]" />
           <button
@@ -220,7 +229,7 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
             onClick={scrollToContact}
             className="px-3 py-1 text-left hover:bg-[#68B8F6] hover:text-white transition-colors"
           >
-            Contact
+            {t.contextMenu.contact}
           </button>
         </div>
 
@@ -256,9 +265,9 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
           <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-black/[0.06] overflow-x-auto no-scrollbar w-full sm:w-auto max-w-full">
             {(
               [
-                { id: 'experience', label: 'Experience', icon: Briefcase },
-                { id: 'education', label: 'Education', icon: GraduationCap },
-                { id: 'certificates', label: 'Certificates', icon: Award },
+                { id: 'experience', label: t.tabs.experience, icon: Briefcase },
+                { id: 'education', label: t.tabs.education, icon: GraduationCap },
+                { id: 'certificates', label: t.tabs.certificates, icon: Award },
               ] as const
             ).map((tab) => {
               const Icon = tab.icon;
@@ -286,7 +295,7 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
         <div key={activeFolder} className="p-4 sm:p-7 md:p-8 animate-panel-enter">
           {activeFolder === 'experience' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {EXPERIENCES.map((exp, idx) => (
+              {experiences.map((exp, idx) => (
                 <article
                   key={exp.id}
                   className="rounded-2xl bg-[#FAFAFC] p-6 border border-black/[0.05] flex flex-col justify-between animate-card-enter"
@@ -335,25 +344,25 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-black/[0.07]">
                 <div>
                   <p className="text-xs font-mono text-[#52525C] tabular-nums">
-                    {EDUCATION.period}
+                    {education.period}
                   </p>
                   <h3 className="mt-1 font-display text-2xl font-bold text-[#1A1A1E]">
-                    {EDUCATION.school}
+                    {education.school}
                   </h3>
                   <p className="text-sm sm:text-base text-[#52525C]">
-                    {EDUCATION.major}
+                    {education.major}
                   </p>
                 </div>
                 <div className="inline-flex items-baseline gap-2 px-4 py-2 rounded-xl bg-[#FBF099]">
-                  <span className="text-xs font-medium text-[#52525C]">Final Grade</span>
+                  <span className="text-xs font-medium text-[#52525C]">{t.finalGrade}</span>
                   <span className="font-display text-xl font-extrabold text-[#1A1A1E] tabular-nums">
-                    {EDUCATION.finalGrade}
+                    {education.finalGrade}
                   </span>
                 </div>
               </div>
 
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {EDUCATION.achievements.map((ach, i) => (
+                {education.achievements.map((ach, i) => (
                   <div
                     key={ach.title}
                     className="rounded-xl bg-[#FAFAFC] p-4 border border-black/[0.05] animate-card-enter"
@@ -374,14 +383,14 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
 
               {/* Authentic school & organization photos */}
               <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {EDUCATION.photos.map((photo) => (
+                {education.photos.map((photo) => (
                   <button
                     key={photo.src}
                     type="button"
                     onClick={() =>
                       onOpenLightbox({
                         title: photo.label,
-                        categoryLabel: 'Education & Activities',
+                        categoryLabel: t.educationLightboxCategory,
                         images: [{ src: photo.src, label: photo.label }],
                       })
                     }
@@ -406,7 +415,7 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
 
           {activeFolder === 'certificates' && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {CERTIFICATES.map((cert, idx) => (
+              {certificates.map((cert, idx) => (
                 <button
                   key={cert.id}
                   type="button"
@@ -415,7 +424,7 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
                     onOpenLightbox({
                       title: cert.title,
                       subtitle: cert.issuer,
-                      categoryLabel: 'Certificate & Award',
+                      categoryLabel: t.certificateLightboxCategory,
                       description: cert.note,
                       meta: [
                         cert.date,
@@ -458,10 +467,10 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
         <div className="px-6 py-3 bg-[#FAFAFC] border-t border-black/[0.05] flex items-center justify-between text-xs text-[#71717A]">
           <span className="inline-flex items-center gap-1.5">
             <MousePointerClick className="h-3.5 w-3.5" />
-            Switch folders above to view Experience, Education & Certificates
+            {t.hint}
           </span>
           <span className="hidden sm:inline font-mono tabular-nums">
-            {CERTIFICATES.length} verified certificates
+            {certificates.length} {t.verifiedCount}
           </span>
         </div>
       </Reveal>
@@ -470,10 +479,10 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
       {activeFolder !== 'certificates' && (
         <div className="mt-8 mx-auto max-w-[960px] flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-black/[0.07]">
           <p className="text-xs font-semibold text-[#52525C]">
-            Featured Credentials
+            {t.featuredCredentials}
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-[13px] text-[#1A1A1E]">
-            {CERTIFICATES.map((cert) => (
+            {certificates.map((cert) => (
               <button
                 key={cert.id}
                 type="button"

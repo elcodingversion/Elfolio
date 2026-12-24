@@ -9,28 +9,25 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import { useLanguage } from '../context/LanguageContext';
+import { UI_COPY } from '../data/translations';
 import { AsteriskSticker, MacFolder, SelectionHeading } from './EditorialDecor';
 import { Typewriter } from './Reveal';
 import { useScrollY } from '../hooks/useReveal';
 
-const HERO_ROLES = [
-  'creative web developer & ai builder',
-  'laravel & php developer',
-  'generative ai & vibe coder',
-  'qa & quality control enthusiast',
-];
-
 const DOCK_ITEMS = [
-  { href: '#about', label: 'About', icon: User, bg: 'bg-[#68B8F6]', fg: 'text-white' },
-  { href: '#experience', label: 'Education', icon: GraduationCap, bg: 'bg-[#FBF099]', fg: 'text-[#1A1A1E]' },
-  { href: '#skills', label: 'Skills', icon: Wrench, bg: 'bg-[#E5DCFC]', fg: 'text-[#4C368B]' },
-  { href: '#experience', label: 'Experience', icon: FolderOpen, bg: 'bg-[#4AA3EC]', fg: 'text-white' },
-  { href: '#categories', label: 'Contents', icon: LayoutGrid, bg: 'bg-[#FBE4F4]', fg: 'text-[#8F2D6B]' },
-  { href: '#projects', label: 'Projects', icon: Briefcase, bg: 'bg-[#1A1A1E]', fg: 'text-white' },
-  { href: '#contact', label: 'Contact', icon: Mail, bg: 'bg-[#F4C948]', fg: 'text-[#1A1A1E]' },
-];
+  { href: '#about', key: 'about', icon: User, bg: 'bg-[#68B8F6]', fg: 'text-white' },
+  { href: '#experience', key: 'education', icon: GraduationCap, bg: 'bg-[#FBF099]', fg: 'text-[#1A1A1E]' },
+  { href: '#skills', key: 'skills', icon: Wrench, bg: 'bg-[#E5DCFC]', fg: 'text-[#4C368B]' },
+  { href: '#experience', key: 'experience', icon: FolderOpen, bg: 'bg-[#4AA3EC]', fg: 'text-white' },
+  { href: '#categories', key: 'contents', icon: LayoutGrid, bg: 'bg-[#FBE4F4]', fg: 'text-[#8F2D6B]' },
+  { href: '#projects', key: 'projects', icon: Briefcase, bg: 'bg-[#1A1A1E]', fg: 'text-white' },
+  { href: '#contact', key: 'contact', icon: Mail, bg: 'bg-[#F4C948]', fg: 'text-[#1A1A1E]' },
+] as const;
 
 export function HeroSection() {
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].hero;
   const scrollY = useScrollY(700);
   const driftSlow = scrollY * -0.14;
   const driftFast = scrollY * 0.1;
@@ -47,7 +44,7 @@ export function HeroSection() {
         style={{ ['--anim-delay' as string]: '40ms' }}
       >
         <span>{PROFILE.location}</span>
-        <span className="font-mono tabular-nums">Edition {PROFILE.year}</span>
+        <span className="font-mono tabular-nums">{t.edition} {PROFILE.year}</span>
       </div>
 
       {/* Pure Typographic Magazine Cover Composition (no photo or ID card) */}
@@ -145,7 +142,7 @@ export function HeroSection() {
         {/* Small playful typewriter eyebrow above title */}
         <p className="text-xs sm:text-sm font-mono tracking-[0.06em] text-[#4A6B88] mb-5 sm:mb-6 min-h-[1.5em] flex items-center justify-center">
           <Typewriter
-            phrases={HERO_ROLES}
+            phrases={[...t.roles]}
             typingSpeed={55}
             deletingSpeed={30}
             pauseMs={1800}
@@ -191,7 +188,7 @@ export function HeroSection() {
             className="mt-3 text-[13px] sm:text-base text-[#52525C] leading-relaxed text-balance animate-hero-rise"
             style={{ ['--anim-delay' as string]: '470ms' }}
           >
-            {PROFILE.tagline}
+            {t.tagline}
           </p>
 
           <div
@@ -202,32 +199,33 @@ export function HeroSection() {
               href="#projects"
               className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-[#1A1A1E] text-white text-sm font-semibold hover:bg-[#32323A] hover:-translate-y-0.5 transition-all whitespace-nowrap"
             >
-              View Projects
+              {t.viewProjects}
               <ArrowUpRight className="h-4 w-4" />
             </a>
             <a
               href="#about"
               className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-white text-[#1A1A1E] text-sm font-semibold shadow-xs hover:bg-[#FBF099] hover:-translate-y-0.5 transition-all whitespace-nowrap"
             >
-              About Me
+              {t.aboutMe}
             </a>
           </div>
         </div>
 
         {/* Playful macOS-Inspired Interactive Quick Dock */}
         <nav
-          aria-label="Quick section dock"
+          aria-label={t.dockAria}
           className="mt-10 sm:mt-14 inline-flex items-center gap-1.5 min-[420px]:gap-2 sm:gap-2.5 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-white/85 backdrop-blur-md shadow-[0_12px_32px_rgba(32,78,122,0.08)] border border-white max-w-full overflow-x-auto no-scrollbar animate-hero-rise"
           style={{ ['--anim-delay' as string]: '660ms' }}
         >
           {DOCK_ITEMS.map((item, idx) => {
             const Icon = item.icon;
+            const label = t.dock[item.key];
             return (
               <a
-                key={item.label}
+                key={item.key}
                 href={item.href}
-                title={item.label}
-                aria-label={`Jump to ${item.label}`}
+                title={label}
+                aria-label={`${t.jumpTo} ${label}`}
                 className="group relative flex flex-col items-center shrink-0 animate-hero-pop"
                 style={{ ['--anim-delay' as string]: `${700 + idx * 45}ms` }}
               >
@@ -237,7 +235,7 @@ export function HeroSection() {
                   <Icon className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
                 </span>
                 <span className="mt-1 text-[10px] font-medium text-[#52525C] group-hover:text-[#1A1A1E] transition-colors hidden sm:block whitespace-nowrap">
-                  {item.label}
+                  {label}
                 </span>
               </a>
             );

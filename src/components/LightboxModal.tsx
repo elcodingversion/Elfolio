@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { UI_COPY } from '../data/translations';
 import type { LightboxPayload } from '../data/portfolio';
 
 interface LightboxModalProps {
@@ -9,6 +11,8 @@ interface LightboxModalProps {
 
 export function LightboxModal({ payload, onClose }: LightboxModalProps) {
   const [imageIndex, setImageIndex] = useState(0);
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].lightbox;
 
   useEffect(() => {
     setImageIndex(0);
@@ -76,7 +80,7 @@ export function LightboxModal({ payload, onClose }: LightboxModalProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close preview"
+            aria-label={t.closePreview}
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F4F4F7] text-[#1A1A1E] hover:bg-[#1A1A1E] hover:text-white transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
@@ -103,7 +107,7 @@ export function LightboxModal({ payload, onClose }: LightboxModalProps) {
                       (prev) => (prev - 1 + payload.images.length) % payload.images.length
                     )
                   }
-                  aria-label="Previous image"
+                  aria-label={t.previousImage}
                   className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/95 text-[#1A1A1E] shadow-md flex items-center justify-center hover:bg-[#FBF099] transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="h-5 w-5" />
@@ -113,7 +117,7 @@ export function LightboxModal({ payload, onClose }: LightboxModalProps) {
                   onClick={() =>
                     setImageIndex((prev) => (prev + 1) % payload.images.length)
                   }
-                  aria-label="Next image"
+                  aria-label={t.nextImage}
                   className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/95 text-[#1A1A1E] shadow-md flex items-center justify-center hover:bg-[#FBF099] transition-colors cursor-pointer"
                 >
                   <ChevronRight className="h-5 w-5" />
@@ -162,7 +166,7 @@ export function LightboxModal({ payload, onClose }: LightboxModalProps) {
               )}
               {payload.role && (
                 <p className="text-xs text-[#52525C]">
-                  <span className="font-semibold text-[#1A1A1E]">Role:</span> {payload.role}
+                  <span className="font-semibold text-[#1A1A1E]">{t.role}</span> {payload.role}
                 </p>
               )}
               {payload.meta && payload.meta.length > 0 && (
@@ -179,7 +183,7 @@ export function LightboxModal({ payload, onClose }: LightboxModalProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#1A1A1E] text-white text-xs sm:text-sm font-semibold hover:bg-[#33333B] transition-colors whitespace-nowrap shrink-0"
               >
-                {payload.liveLabel || 'Open Live Site'}
+                {payload.liveLabel || t.openLiveSite}
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             )}

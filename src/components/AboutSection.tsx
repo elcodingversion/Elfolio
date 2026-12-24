@@ -1,11 +1,17 @@
 import { GraduationCap } from 'lucide-react';
-import { EDUCATION, PROFILE } from '../data/portfolio';
+import { PROFILE } from '../data/portfolio';
+import { useLanguage } from '../context/LanguageContext';
+import { getLocalizedEducation, UI_COPY } from '../data/translations';
 import { AsteriskSticker, SelectionHeading, ToolTileIcon } from './EditorialDecor';
 import { CountUp, Reveal } from './Reveal';
 
 const MINI_TOOL_IDS = ['laravel', 'php', 'typescript', 'mysql', 'aistudio', 'github', 'canva'];
 
 export function AboutSection() {
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].about;
+  const education = getLocalizedEducation(lang);
+
   return (
     <section
       id="about"
@@ -19,7 +25,7 @@ export function AboutSection() {
               <div className="w-full h-full overflow-hidden rounded-[20px] bg-[#EFECE5]">
                 <img
                   src={PROFILE.portraitStudio}
-                  alt={`Studio portrait of ${PROFILE.name}`}
+                  alt={t.portraitAlt}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-top"
                 />
@@ -58,36 +64,36 @@ export function AboutSection() {
         <div className="lg:col-span-7">
           <Reveal variant="up" className="mb-6">
             <SelectionHeading barColor="#68B8F6" bgColor="#D8EEFD">
-              about me
+              {t.heading}
             </SelectionHeading>
           </Reveal>
 
           <Reveal variant="up" delay={100} as="p" className="text-base sm:text-[17px] leading-[1.7] text-[#1A1A1E] max-w-[62ch]">
-            Fresh graduate from{' '}
+            {t.bioBeforeSchool}
             <span
               className="marker-yellow marker-sweep font-medium"
               style={{ ['--marker-delay' as string]: '280ms' }}
             >
-              SMK Negeri 2 Purwakarta
-            </span>{' '}
-            majoring in Software Engineering (RPL), focused on{' '}
+              {t.bioSchool}
+            </span>
+            {t.bioAfterSchool}
             <span
               className="marker-blue marker-sweep font-medium"
               style={{ ['--marker-delay' as string]: '520ms' }}
             >
-              Full-Stack Web Development
-            </span>{' '}
-            with Laravel, PHP, and TypeScript alongside{' '}
+              {t.bioFocus}
+            </span>
+            {t.bioAfterFocus}
             <span
               className="marker-lavender marker-sweep font-medium"
               style={{ ['--marker-delay' as string]: '760ms' }}
             >
-              Generative AI integration
+              {t.bioAi}
             </span>
-            .
+            {t.bioEnd}
           </Reveal>
           <Reveal variant="up" delay={180} as="p" className="mt-4 text-[15px] sm:text-base leading-[1.72] text-[#52525C] max-w-[62ch]">
-            {PROFILE.bioRest}
+            {t.bioRest}
           </Reveal>
 
           {/* Compact Education Block */}
@@ -98,20 +104,20 @@ export function AboutSection() {
               </span>
               <div>
                 <h3 className="font-display text-lg font-bold text-[#1A1A1E]">
-                  {EDUCATION.school}
+                  {education.school}
                 </h3>
                 <p className="text-sm text-[#52525C]">
-                  {EDUCATION.major}
+                  {education.major}
                   <span className="mx-2 text-[#A1A1AA]" aria-hidden="true">·</span>
-                  <span className="font-mono tabular-nums text-[13px]">{EDUCATION.period}</span>
+                  <span className="font-mono tabular-nums text-[13px]">{education.period}</span>
                 </p>
                 <p className="mt-1 text-sm font-medium text-[#1A1A1E]">
-                  Final Grade:{' '}
+                  {t.finalGradeLabel}{' '}
                   <span
                     className="font-mono tabular-nums marker-yellow marker-sweep"
                     style={{ ['--marker-delay' as string]: '420ms' }}
                   >
-                    {EDUCATION.finalGrade}
+                    {education.finalGrade}
                   </span>
                 </p>
               </div>
@@ -120,8 +126,8 @@ export function AboutSection() {
 
           {/* 3 Clean Numeric Facts (claim-to-proof, unboxed editorial grid) */}
           <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-black/[0.07]">
-            {PROFILE.quickStats.map((stat, idx) => (
-              <Reveal key={stat.label} variant="up" delay={280 + idx * 90} className="min-w-0">
+            {t.quickStats.map((stat, idx) => (
+              <Reveal key={stat.value} variant="up" delay={280 + idx * 90} className="min-w-0">
                 <div className="font-display text-xl min-[400px]:text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-[#1A1A1E] tabular-nums flex flex-wrap items-baseline gap-x-1">
                   <CountUp value={stat.value} duration={1150 + idx * 140} />
                   {stat.unit && (
