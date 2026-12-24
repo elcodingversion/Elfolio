@@ -88,7 +88,7 @@ export const PROFILE = {
   collageKeyboard: '/assets/portfolio/collage-keyboard.jpg',
   contact: {
     phoneDisplay: '+62-899-0820-612',
-    whatsappUrl: 'https://wa.me/qr/LKR4QGIUNFXBD1',
+    whatsappUrl: 'https://wa.me/628990820612',
     email: 'helmarezqika@gmail.com',
     websiteUrl: 'https://elfolio-phi.vercel.app/',
     websiteDisplay: 'elfolio-phi.vercel.app',

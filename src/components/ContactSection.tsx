@@ -138,15 +138,6 @@ export function ContactSection() {
             {PROFILE.contact.email}
           </a>
           <span aria-hidden="true" className="hidden sm:inline text-[#C4C4CC]">·</span>
-          <a
-            href={PROFILE.contact.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono tabular-nums hover:text-[#1A1A1E] transition-colors"
-          >
-            {PROFILE.contact.phoneDisplay}
-          </a>
-          <span aria-hidden="true" className="hidden sm:inline text-[#C4C4CC]">·</span>
           <span>{PROFILE.location}</span>
         </Reveal>
 
